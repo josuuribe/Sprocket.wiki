@@ -1,4 +1,4 @@
-## Commands
+### Commands
 The commands are classes that perform actions in an object, usually it calls methods on a object, for example:
 
 ```C#
