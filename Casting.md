@@ -21,3 +21,17 @@ var res = op.Process(p);
 Assert.True(res); // As it's a True operator it returns True
 Assert.Equal(1, p.DistanceTravelled); // Incremented in 1 because command has been executed
 ```
+
+### Operator
+
+If there is an operand that returns a boolean value it can be used as operator, like:
+
+```C#
+var p = new Person();
+var ag1 = new AddAgeFunction(1); // This function adds 1 to Age
+var ag2 = new AddAgeFunction(2); // This function adds 2 to Age
+Operator<Person> op = ag1 / ag2; // Rule that executes both commands
+var res = op.Process(p);
+Assert.Equal(3, p.Age); // 2 + 1 => 3 (both commands executed)
+Assert.True(res); It returns true, it accumulates all results returned from all commands (in this case, true && true)
+```
